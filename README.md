@@ -18,6 +18,7 @@ As stated on the Public Invention website:[2]
 
 In the fall of 2024, I (Moffit) participated in a Bioengineering course at Colorado Mesa University. Under the guidance of Dr. Michelle Mellenthin, our class used resources provided by Public Invention to build a functioning PolyVent. All construction details and documentation are hosted on Gitlab (see Reference 1). After acquiring the necessary materials and following the assembly instructions, our class successfully constructed the ventilator as seen in Figure 1. The block diagram in Figure 2 describes how the ventilator operates. {1}
 
+<img width="460" height="347" alt="fig1" src="https://github.com/user-attachments/assets/611bee65-392c-4ad9-be66-0b245d4dd783" />
 
 Figure 1. PolyVent Device
 
