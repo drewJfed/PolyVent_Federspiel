@@ -115,13 +115,13 @@ Then, I performed several tests to determine whether the valves operated as prop
 
 <img width="510" height="352" alt="fig7" src="https://github.com/user-attachments/assets/d284f1df-539f-4083-8d34-b3edd186abdb" />
 
-Figure 7. The inhale valve is set to 130 / 255. The exhale valve is set to 254 / 255. The inhale valve is partly open and allows a slow rise time. See \ValveTestingImages for all test cases.
+Figure 7. The inhale valve is set to 130 / 255. The exhale valve is set to 254 / 255. The inhale valve is partly open and allows a slow rise time. See \PolyVent_Federspiel_Files\ValveTestingImages for all test cases.
 
 After determining that the inhale valve worked properly, I tested the exhale valve in the same way.
 
 <img width="525" height="357" alt="fig8" src="https://github.com/user-attachments/assets/f9e27a9e-ab88-4a2a-9f9d-1766fc1473d8" />
 
-Figure 8. The inhale valve is set to 150 / 255. The exhale valve is set to 170 / 255. The exhale valve is partly open and allows a slow depressurization time. See \ValveTestingImages for all test cases.
+Figure 8. The inhale valve is set to 150 / 255. The exhale valve is set to 170 / 255. The exhale valve is partly open and allows a slow depressurization time. See \PolyVent_Federspiel_Files\ValveTestingImages for all test cases.
 
 Performing this test at a variety of values and recording the results, I determined that the proportional valves are functioning properly. {3}
 
