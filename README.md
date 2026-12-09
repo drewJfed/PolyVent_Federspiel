@@ -19,9 +19,11 @@ As stated on the Public Invention website:[2]
 In the fall of 2024, I (Moffit) participated in a Bioengineering course at Colorado Mesa University. Under the guidance of Dr. Michelle Mellenthin, our class used resources provided by Public Invention to build a functioning PolyVent. All construction details and documentation are hosted on Gitlab (see Reference 1). After acquiring the necessary materials and following the assembly instructions, our class successfully constructed the ventilator as seen in Figure 1. The block diagram in Figure 2 describes how the ventilator operates. {1}
 
 <img width="460" height="347" alt="fig1" src="https://github.com/user-attachments/assets/611bee65-392c-4ad9-be66-0b245d4dd783" />
+
 Figure 1. PolyVent Device
 
 <img width="507" height="485" alt="fig2" src="https://github.com/user-attachments/assets/6ccbe3b8-8f8d-4297-be59-f6beed097159" />
+
 Figure 2. Block Diagram of PolyVent Function (NOTE: Our implementation does not use the Oxygen Valve or the Flow Sensors)
 
 # Breakdown of PolyVent 
@@ -44,6 +46,7 @@ System and Hardware Design
 The control system for the PolyVent is centered around a single custom-designed printed circuit board (PCB). The PCB was designed using KiCad, with layout decisions made to favor both solderability and accessibility. All traces were routed on the back layer (bCu) of the board, and component pads were flipped to facilitate easier CNC milling and hand-soldering. Figure 3 shows the PCB with its traces and the soldered components. {1}
 
 <img width="677" height="330" alt="fig3" src="https://github.com/user-attachments/assets/c0adfb1c-dc62-4f8c-a785-874638040576" />
+
 Figure 3. Front (left) and Back (right) of CNC Milled PCB with soldered Components
 
 Key components included: 
@@ -52,6 +55,7 @@ Sensors: Two Honeywell digital pressure sensors (100 PSI and ±101 cmH₂O), com
 Valves: Two solenoid valves (air and oxygen), and two proportional valves (inhale and exhale) enabled precision control of airflow to and from the artificial lung. {1}
 
 <img width="552" height="272" alt="BOM" src="https://github.com/user-attachments/assets/daab087f-76bf-4c87-9a92-f6d85eecb9c3" />
+
 {2}
 
 The PCB was manufactured in-house using FlatCam and a CNC milling machine, with a 0.15 mm depth and 0.8 mm drill bit for vias. Post-manufacture, traces were cleaned manually to ensure electrical continuity, and sockets were installed to allow replaceable sensor and microcontroller modules. The image in Figure 4 shows how the control system works between the ESP32 microcontroller and all the other hardware within the ventilator. Figure 5 shows the wiring diagram of the entire system within the ventilator.  
@@ -60,9 +64,11 @@ The physical integration of the board into the ventilator included a new mountin
 system, improved cable routing with zip ties and clips, and a more compact internal layout. These improvements not only enhanced the ventilator’s functionality but also made it easier for future students to visually trace connections and understand system behavior during assembly or debugging. {1}
 
 <img width="702" height="335" alt="fig4" src="https://github.com/user-attachments/assets/318ccab7-0320-4a3a-8f65-e078bcbdd554" />
+
 Figure 4. Simple Control System
 
 <img width="665" height="462" alt="fig5" src="https://github.com/user-attachments/assets/6447e756-07ba-4216-a010-9f5cb59ad989" />
+
 Figure 5. Wiring Diagram of ESP32 DevKitC V4
 
 # Software Design
@@ -100,6 +106,7 @@ approachable for students with limited embedded programming experience. {1}
 In the fall of 2026, a problem was found with the system. There was an issue with the soldering conducted by previous students that caused the exhale valve to behave incorrectly. The behavior of the system is depicted in Figure 6. {3}
 
 <img width="510" height="351" alt="fig6" src="https://github.com/user-attachments/assets/c8c44462-fb71-4014-b7b3-7db7dc5e61a3" />
+
 Figure 6. System failing to release air due to loose wiring.
 
 I, Drew Federspiel, was tasked with determining the cause of this issue and fixing it. First, I fixed the solder on the exhale valve and found that the exhale valve had a more secure connection. 
@@ -107,11 +114,13 @@ I, Drew Federspiel, was tasked with determining the cause of this issue and fixi
 Then, I performed several tests to determine whether the valves operated as proportional valves as we desire. I copied the original Arduino code file and altered the code to open the inhale valve a specific amount for a set amount of time. Figure 7 depicts an example result from these tests. 
 
 <img width="510" height="352" alt="fig7" src="https://github.com/user-attachments/assets/d284f1df-539f-4083-8d34-b3edd186abdb" />
+
 Figure 7. The inhale valve is set to 130 / 255. The exhale valve is set to 254 / 255. The inhale valve is partly open and allows a slow rise time.
 
 After determining that the inhale valve worked properly, I tested the exhale valve in the same way.
 
 <img width="525" height="357" alt="fig8" src="https://github.com/user-attachments/assets/f9e27a9e-ab88-4a2a-9f9d-1766fc1473d8" />
+
 Figure 8. The inhale valve is set to 150 / 255. The exhale valve is set to 170 / 255. The exhale valve is partly open and allows a slow depressurization time.
 
 Performing this test at a variety of values and recording the results, I determined that the proportional valves are functioning properly. {3}
@@ -125,9 +134,11 @@ With the PID control, the ventilator was set to multiple values to prove that th
 # Results and Discussion
 
 <img width="712" height="296" alt="fig9" src="https://github.com/user-attachments/assets/30214c0a-b6b7-4565-a134-23c64cfaf07a" />
+
 Figure 9. Pressure Reading of Ventilator with no PID Control. {2}
 
 <img width="705" height="327" alt="fig10" src="https://github.com/user-attachments/assets/390cfd62-9c8f-4df8-bf20-26f6bca11e35" />
+
 Figure 10. 15-5 cmH2O with 7/3 Second Inhale/Exhale Hold. {2}
 
 Observations 
@@ -170,6 +181,7 @@ closely and with other profiles easily. {1}
 # Test Results
 
 <img width="626" height="355" alt="fig11" src="https://github.com/user-attachments/assets/2f3dc277-b556-4040-86f0-409108a1274f" />
+
 Figure 11. Point Profile PID Control MATLAB Results {1}
 
 The figure shows the results of a test using point profile-based PID control. 
